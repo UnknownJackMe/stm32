@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "HX32F4 - Flash & Run (macOS)",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/Debug/${workspaceFolderBasename}.elf",
+      "request": "launch",
+      "type": "cortex-debug",
+      "servertype": "openocd",
+
+      "gdbPath": "/opt/homebrew/bin/arm-none-eabi-gdb",
+      "serverpath": "/opt/homebrew/bin/openocd",
+
+      "configFiles": ["interface/cmsis-dap.cfg", "target/stm32f4x.cfg"],
+
+      "searchDir": ["/opt/homebrew/share/openocd/scripts"],
+
+      "runToEntryPoint": "",
+
+      "postLaunchCommands": ["monitor reset halt", "load", "monitor reset run"],
+
+      "showDevDebugOutput": "raw"
+    }
+  ]
+}
